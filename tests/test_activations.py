@@ -2,7 +2,19 @@ import math
 
 import pytest
 
-from aiolib.activations import calculate_activation_function, elu, relu, sigmoid
+from aiolib.activations import (
+    calculate_activation_function,
+    elu,
+    gelu,
+    leaky_relu,
+    relu,
+    selu,
+    sigmoid,
+    silu,
+    softmax,
+    softplus,
+    tanh,
+)
 
 
 def test_sigmoid_sample():
@@ -29,8 +41,54 @@ def test_elu_positive_is_identity():
 
 def test_dispatch_known_and_unknown():
     assert round(calculate_activation_function(3, "sigmoid"), 2) == 0.95
-    assert calculate_activation_function(3, "tanh") is None
+    assert calculate_activation_function(3, "foo") is None
 
 
 def test_sigmoid_matches_math():
     assert sigmoid(1) == pytest.approx(1 / (1 + math.exp(-1)))
+
+
+def test_softmax_sums_to_one_and_orders():
+    p = softmax([1.0, 2.0, 3.0])
+    assert sum(p) == pytest.approx(1.0)
+    assert p[0] < p[1] < p[2]
+    assert round(p[2], 3) == 0.665
+
+
+def test_softmax_stable_with_large_values():
+    assert softmax([1000.0, 1000.0]) == pytest.approx([0.5, 0.5])
+
+
+def test_tanh_samples():
+    assert tanh(0) == 0.0
+    assert round(tanh(1), 3) == 0.762
+    assert tanh(-2) == pytest.approx(-tanh(2))
+
+
+def test_leaky_relu():
+    assert leaky_relu(3) == 3
+    assert leaky_relu(-2) == pytest.approx(-0.02)
+    assert leaky_relu(-2, alpha=0.1) == pytest.approx(-0.2)
+
+
+def test_selu():
+    assert selu(1) == pytest.approx(1.0507, abs=1e-4)
+    assert selu(-1) == pytest.approx(-1.1113, abs=1e-4)
+
+
+def test_gelu():
+    assert gelu(0) == 0.0
+    assert round(gelu(1), 4) == 0.8413
+    assert round(gelu(-1), 4) == -0.1587
+
+
+def test_silu_and_softplus():
+    assert silu(0) == 0.0
+    assert round(silu(1), 4) == 0.7311
+    assert softplus(0) == pytest.approx(math.log(2))
+    assert softplus(1000) == pytest.approx(1000)  # không tràn số
+
+
+def test_dispatch_new_functions():
+    for name in ("tanh", "leaky_relu", "selu", "gelu", "silu", "softplus"):
+        assert calculate_activation_function(1.0, name) is not None
