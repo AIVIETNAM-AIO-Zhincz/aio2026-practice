@@ -1,18 +1,18 @@
-# Pre-commit hooks — chặn lỗi ngay tại local trước khi commit.
-# Cài 1 lần: pip install pre-commit && pre-commit install
-# Chạy thủ công toàn repo: pre-commit run --all-files
+# Pre-commit hooks — catch problems locally before they get committed.
+# Install once: pip install pre-commit && pre-commit install
+# Run on the whole repo by hand: pre-commit run --all-files
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.6.9
     hooks:
-      - id: ruff           # linter (tự sửa được thì --fix)
+      - id: ruff           # linter (--fix where it can)
         args: [--fix]
-      - id: ruff-format    # formatter (tương thích Black)
+      - id: ruff-format    # formatter (Black-compatible)
 
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v1.11.2
     hooks:
-      - id: mypy           # kiểm type tĩnh cho thư viện aiolib
+      - id: mypy           # static type check for the aiolib library
         files: ^aiolib/
 
   - repo: https://github.com/pre-commit/pre-commit-hooks

@@ -1,10 +1,10 @@
-# Day 04 — RAG Chatbot hỏi đáp PDF
-pypdf          # đọc PDF
+# Day 04 — RAG Chatbot for PDF Q&A
+pypdf          # read PDFs
 chromadb       # vector database
-ollama         # gọi Ollama: embedding bge-m3 + LLM vicuna
-streamlit      # giao diện web
-pytest         # chạy test
+ollama         # call Ollama: bge-m3 embedding + vicuna LLM
+streamlit      # web interface
+pytest         # run tests
 
-# Ngoài pip: cài Ollama (ollama.com) rồi:
+# Outside pip: install Ollama (ollama.com), then:
 #   ollama pull bge-m3
 #   ollama pull vicuna:7b-v1.5-q5_1

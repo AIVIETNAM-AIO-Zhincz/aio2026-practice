@@ -1,9 +1,9 @@
 # Coding Style (Python)
 
-- Tuân thủ **PEP 8**; thụt lề 4 dấu cách; dòng ≤ ~100 ký tự.
-- Format bằng **`black`**, lint bằng **`ruff`** (chạy trước khi commit).
-- **Type hint** cho tham số & giá trị trả về của hàm public.
-- **Docstring tiếng Việt** ngắn gọn cho mỗi hàm/class (mục đích, input/output).
-- Ưu tiên **hàm thuần (pure function)**, dễ test; tránh side-effect ẩn.
-- Dùng `if __name__ == "__main__":` cho demo; không để code chạy ở cấp module.
-- Không thêm dependency mới khi chưa cần (YAGNI).
+- Follow **PEP 8**; 4-space indent; lines ≤ ~100 characters.
+- Format with **`black`**, lint with **`ruff`** (run before committing).
+- **Type hints** on parameters and return values of public functions.
+- Short English **docstring** for every function/class (purpose, input/output).
+- Prefer **pure functions** that are easy to test; avoid hidden side effects.
+- Use `if __name__ == "__main__":` for demos; don't run code at module level.
+- Don't add a new dependency until it's needed (YAGNI).

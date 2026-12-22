@@ -7,7 +7,7 @@ __pycache__/
 venv/
 env/
 
-# Data / models (không commit dữ liệu nặng)
+# Data / models (don't commit heavy data)
 *.csv
 *.parquet
 *.db
@@ -22,7 +22,7 @@ models/
 .vscode/
 .idea/
 
-# Claude Code & Spec Kit — KHÔNG đẩy config cá nhân/tool lên remote
+# Claude Code & Spec Kit — do NOT push personal/tool config to the remote
 .claude/
 .specify/
 
@@ -33,6 +33,6 @@ models/
 .coverage
 htmlcov/
 
-# Slide / tài liệu buổi học — lưu local, KHÔNG đẩy lên remote (chỉ giữ README)
+# Slides / lesson material — keep local, do NOT push to the remote (only the README stays)
 slides/**
 !slides/README.md

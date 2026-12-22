@@ -1,4 +1,4 @@
-# https://editorconfig.org — đồng bộ indent/charset/line-ending giữa các editor
+# https://editorconfig.org — keeps indent/charset/line-ending consistent across editors
 root = true
 
 [*]
@@ -10,7 +10,7 @@ indent_style = space
 indent_size = 4
 
 [*.{md,markdown}]
-trim_trailing_whitespace = false   # giữ 2 space cuối dòng (xuống dòng Markdown)
+trim_trailing_whitespace = false   # keep the two trailing spaces (Markdown line break)
 
 [*.{yml,yaml,json,toml}]
 indent_size = 2

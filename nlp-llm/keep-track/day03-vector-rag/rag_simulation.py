@@ -1,9 +1,9 @@
-"""Mô phỏng cơ chế RAG (Day 03).
+"""Simulate how RAG works (Day 03).
 
-3 bước: Indexing (văn bản -> vector) -> Retrieval (chọn đoạn gần nhất bằng cosine)
--> Generation (nhét ngữ cảnh vào prompt cho LLM trả lời có căn cứ).
+3 steps: Indexing (text -> vector) -> Retrieval (pick the closest passages with cosine)
+-> Generation (put the context in the prompt so the LLM answers with a source).
 
-Embedding dùng sentence-transformers (mô hình tiếng Việt), load khi chạy thật.
+Embedding uses sentence-transformers (a Vietnamese model), loaded when run for real.
 """
 
 import numpy as np
@@ -11,7 +11,7 @@ from vector_metrics import cosine_similarity_scores
 
 
 def chunk_text(text, chunk_size=50, overlap=10):
-    """Cắt văn bản thành đoạn ~chunk_size TỪ, gối đầu overlap từ giữa 2 đoạn."""
+    """Cut the text into chunks of ~chunk_size WORDS, with `overlap` words shared between chunks."""
     words = text.split()
     if not words:
         return []
@@ -19,13 +19,15 @@ def chunk_text(text, chunk_size=50, overlap=10):
     chunks = []
     for i in range(0, len(words), step):
         chunks.append(" ".join(words[i : i + chunk_size]))
-        if i + chunk_size >= len(words):  # đã lấy hết từ thì dừng, khỏi tạo đoạn rỗng
+        if i + chunk_size >= len(
+            words
+        ):  # once all the words are used, stop so we don't create an empty chunk
             break
     return chunks
 
 
 def embed(texts, model=None):
-    """Encode list văn bản thành vector. Không truyền model thì tự load sbert tiếng Việt."""
+    """Encode a list of texts into vectors. If no model is passed, load the Vietnamese sbert."""
     if model is None:
         from sentence_transformers import SentenceTransformer
 
@@ -34,7 +36,7 @@ def embed(texts, model=None):
 
 
 def retrieve(query, documents, vector_db, model=None, top_k=1):
-    """Trả về top_k (tài liệu, điểm cosine) liên quan nhất tới câu hỏi."""
+    """Return the top_k (document, cosine score) most relevant to the question."""
     q = embed([query], model)[0]
     scores = cosine_similarity_scores(q, vector_db)
     idx = np.argsort(scores)[::-1][: min(top_k, len(documents))]  # clamp top_k
@@ -42,22 +44,23 @@ def retrieve(query, documents, vector_db, model=None, top_k=1):
 
 
 def build_prompt(query, contexts):
-    """Ghép ngữ cảnh đã tìm được vào khung prompt, buộc trả lời theo ngữ cảnh."""
+    """Put the retrieved context into the prompt template, forcing an answer from that context."""
     ctx = "\n".join(f"- {c}" for c in contexts)
     return (
-        "Dựa vào ngữ cảnh dưới đây để trả lời câu hỏi.\n"
-        "Không dùng thông tin bên ngoài. Nếu ngữ cảnh không đủ, trả lời 'Không đủ thông tin'.\n\n"
-        f"Ngữ cảnh:\n{ctx}\n\nCâu hỏi: {query}\nTrả lời:"
+        "Use the context below to answer the question.\n"
+        "Do not use outside information. If the context isn't enough, "
+        "answer 'Not enough information'.\n\n"
+        f"Context:\n{ctx}\n\nQuestion: {query}\nAnswer:"
     )
 
 
 if __name__ == "__main__":
     documents = [
-        "Khóa học AIO2026 gồm có 10 module chuyên sâu về Trí tuệ Nhân tạo.",
-        "Tài liệu hướng dẫn thủ tục đăng ký nhập học và đóng học phí trực tuyến.",
-        "Hướng dẫn cấu trúc dữ liệu và giải thuật với Python để xử lý mảng.",
+        "The AIO2026 course has 10 in-depth modules on Artificial Intelligence.",
+        "A guide to the online enrolment procedure and tuition payment.",
+        "A guide to data structures and algorithms with Python for working with arrays.",
     ]
     vector_db = embed(documents)
-    query = "Khóa học AIO2026 có bao nhiêu phần?"
+    query = "How many parts does the AIO2026 course have?"
     contexts = [doc for doc, _ in retrieve(query, documents, vector_db)]
     print(build_prompt(query, contexts))

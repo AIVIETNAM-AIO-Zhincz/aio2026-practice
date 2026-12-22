@@ -1,13 +1,13 @@
 """
 AIO2026 M01W01 - Basic Python (String and Loops) — 05/06/2026
-Vòng lặp for/while, biến tích luỹ, các ví dụ ước lượng.
+for/while loops, accumulator variables, and estimation examples.
 """
 
 import math
 
 
 def estimate_pi_leibniz(n: int = 1000) -> float:
-    """Ước lượng Pi bằng chuỗi Gregory-Leibniz."""
+    """Estimate Pi with the Gregory-Leibniz series."""
     pi = 0.0
     for i in range(1, n):
         pi += (-1) ** (i + 1) / (2 * i - 1)
@@ -15,7 +15,7 @@ def estimate_pi_leibniz(n: int = 1000) -> float:
 
 
 def estimate_e(n: int = 20) -> float:
-    """Ước lượng số e = 1 + 1/1! + 1/2! + ... + 1/n!"""
+    """Estimate e = 1 + 1/1! + 1/2! + ... + 1/n!"""
     e, fact = 1.0, 1
     for i in range(1, n + 1):
         fact *= i
@@ -24,7 +24,7 @@ def estimate_e(n: int = 20) -> float:
 
 
 def sqrt_newton(a: float, n: int = 5) -> float:
-    """Căn bậc hai bằng phương pháp Newton."""
+    """Square root with Newton's method."""
     result = a / 2.0
     for _ in range(n):
         result = (result + a / result) / 2.0
@@ -32,7 +32,7 @@ def sqrt_newton(a: float, n: int = 5) -> float:
 
 
 def factorial(n: int) -> int:
-    """Giai thừa bằng vòng lặp nhân dồn."""
+    """Factorial with a running-product loop."""
     result = 1
     for i in range(1, n + 1):
         result *= i

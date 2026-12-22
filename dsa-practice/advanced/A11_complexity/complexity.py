@@ -2,54 +2,54 @@ from __future__ import annotations
 
 
 def verify_cnf(clauses: list[list[int]], assignment: dict[int, bool]) -> bool:
-    """Verifier cho công thức CNF.
+    """Verifier for CNF formulas.
 
-    Quy ước: mỗi clause là một list các int; biến dương = x, biến âm = ¬x
-    (ví dụ [1, -2] nghĩa là x1 ∨ ¬x2). ``assignment`` ánh xạ biến -> giá trị bool.
+    Convention: each clause is a list of ints; a positive variable = x, a negative one = ¬x
+    (for example [1, -2] means x1 ∨ ¬x2). ``assignment`` maps variable -> bool.
 
-    Trả về True nếu MỌI clause đều thoả mãn dưới phép gán đã cho.
-    Hàm chạy trong thời gian đa thức, minh hoạ khả năng kiểm chứng (verify)
-    của lớp NP.
+    Return True if EVERY clause is satisfied under the given assignment.
+    The function runs in polynomial time, illustrating the verifiability
+    of the class NP.
 
     Args:
-        clauses: danh sách các clause (mỗi clause là list literal int khác 0).
-        assignment: dict ánh xạ số hiệu biến (1..n) sang giá trị True/False.
+        clauses: a list of clauses (each clause is a list of non-zero int literals).
+        assignment: a dict mapping variable number (1..n) to True/False.
 
     Returns:
-        True nếu công thức CNF được thoả mãn, ngược lại False.
+        True if the CNF formula is satisfied, otherwise False.
     """
     raise NotImplementedError
 
 
 def brute_force_sat(clauses: list[list[int]], n_vars: int) -> dict[int, bool] | None:
-    """Giải SAT bằng vét cạn toàn bộ 2^n phép gán.
+    """Solve SAT by brute-forcing all 2^n assignments.
 
-    Duyệt mọi phép gán có thể của các biến 1..n_vars và trả về phép gán đầu
-    tiên làm thoả mãn công thức. Minh hoạ chi phí mũ O(2^n) của việc TÌM lời
-    giải, đối lập với chi phí đa thức của việc kiểm chứng.
+    Go through every possible assignment of variables 1..n_vars and return the first
+    one that satisfies the formula. It illustrates the exponential O(2^n) cost of FINDING
+    a solution, in contrast to the polynomial cost of verifying one.
 
     Args:
-        clauses: công thức CNF (xem quy ước ở ``verify_cnf``).
-        n_vars: số lượng biến (biến được đánh số 1..n_vars).
+        clauses: the CNF formula (see the convention in ``verify_cnf``).
+        n_vars: the number of variables (numbered 1..n_vars).
 
     Returns:
-        Một dict gán thoả mãn nếu tồn tại, ngược lại None.
+        A satisfying assignment dict if one exists, otherwise None.
     """
     raise NotImplementedError
 
 
 def vertex_cover_2approx(n: int, edges: list[tuple[int, int]]) -> set[int]:
-    """Thuật toán phủ đỉnh (vertex cover) 2-xấp-xỉ.
+    """2-approximation algorithm for vertex cover.
 
-    Lặp: chọn một cạnh chưa được phủ, thêm CẢ hai đỉnh của nó vào tập phủ,
-    rồi coi như mọi cạnh kề hai đỉnh đó đã được phủ. Kết quả là một phủ đỉnh
-    hợp lệ với kích thước không vượt quá 2 lần tối ưu.
+    Loop: pick an uncovered edge, add BOTH of its endpoints to the cover,
+    then treat every edge touching those two vertices as covered. The result is a valid
+    vertex cover whose size is at most 2 times the optimum.
 
     Args:
-        n: số đỉnh (đỉnh được đánh số 0..n-1).
-        edges: danh sách các cạnh (u, v).
+        n: the number of vertices (numbered 0..n-1).
+        edges: a list of edges (u, v).
 
     Returns:
-        Tập các đỉnh tạo thành một phủ đỉnh.
+        The set of vertices forming a vertex cover.
     """
     raise NotImplementedError

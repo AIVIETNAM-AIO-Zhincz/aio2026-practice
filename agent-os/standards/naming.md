@@ -1,8 +1,8 @@
 # Naming Conventions
 
-- `snake_case` — hàm, biến, module, file Python.
+- `snake_case` — functions, variables, modules, Python files.
 - `PascalCase` — class, Pydantic model, SQLAlchemy model.
-- `UPPER_SNAKE` — hằng số.
-- Tên rõ nghĩa, không viết tắt mơ hồ; tên hàm là động từ (`calculate_total`), tên biến là danh từ.
-- File code mỗi buổi học: `M{NN}-.../W{NN}/{thứ tự}_{chủ đề}/`.
-- Bảng database & cột: `snake_case`, số nhiều cho bảng (`transactions`), khoá ngoại `{entity}_id`.
+- `UPPER_SNAKE` — constants.
+- Clear names, no ambiguous abbreviations; function names are verbs (`calculate_total`), variable names are nouns.
+- Code for each topic: `{ai-branch}/{topic}/`.
+- Database tables and columns: `snake_case`, plural table names (`transactions`), foreign keys as `{entity}_id`.

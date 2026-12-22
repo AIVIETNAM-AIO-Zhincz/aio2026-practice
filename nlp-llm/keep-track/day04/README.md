@@ -1,38 +1,38 @@
-# Day 04 — Project 1.2: RAG Chatbot hỏi đáp PDF
+# Day 04 — Project 1.2: a RAG Chatbot for PDF Q&A
 
-Chatbot trả lời câu hỏi dựa trên nội dung 1 file PDF, làm theo tutorial bằng `pypdf` + `chromadb` + `ollama` + `streamlit`.
+A chatbot that answers questions from the content of one PDF file, built by following the tutorial with `pypdf` + `chromadb` + `ollama` + `streamlit`.
 
 Pipeline: `PDF → chunk → embedding → vector DB → retrieve → prompt → LLM → answer`
 
 ## File
-- `rag_core.py` — các hàm lõi: `read_pdf`, `chunk_text`, `embed`, `build_collection`, `retrieve`, `rag`. Chạy thẳng được (`python rag_core.py`).
-- `chatbot_app.py` — app Streamlit (upload PDF + hỏi đáp + lưu lịch sử), dùng lại hàm bên `rag_core`.
-- `test_day04.py` — test `chunk_text` + `PROMPT` (phần không cần model).
+- `rag_core.py` — the core functions: `read_pdf`, `chunk_text`, `embed`, `build_collection`, `retrieve`, `rag`. Runs on its own (`python rag_core.py`).
+- `chatbot_app.py` — the Streamlit app (upload a PDF + ask questions + keep the history), reusing the functions in `rag_core`.
+- `test_day04.py` — tests for `chunk_text` + `PROMPT` (the parts that need no model).
 
-## Chạy
+## Run it
 ```bash
 pip install -r requirements.txt
-# cài Ollama (ollama.com) rồi:
+# install Ollama (ollama.com), then:
 ollama pull bge-m3
 ollama pull vicuna:7b-v1.5-q5_1
 
-pytest -q                       # test (không cần Ollama)
-streamlit run chatbot_app.py    # app web, mở http://localhost:8501
+pytest -q                       # tests (no Ollama needed)
+streamlit run chatbot_app.py    # web app, open http://localhost:8501
 ```
 
-## Tham số hay chỉnh
-- `size` (chunk_size, mặc định 1000): nhỏ quá thiếu ngữ cảnh, to quá lẫn nhiễu.
-- `overlap` (200, ~20%): giữ ngữ cảnh ở ranh giới 2 chunk.
-- `k` (4): số đoạn đưa cho LLM.
-- `temperature` (0): để ổn định, hợp hỏi đáp.
+## Settings you'll tweak often
+- `size` (chunk_size, default 1000): too small lacks context, too large adds noise.
+- `overlap` (200, ~20%): keeps context across the boundary between 2 chunks.
+- `k` (4): the number of passages handed to the LLM.
+- `temperature` (0): keeps answers stable, which suits Q&A.
 
-## Lỗi hay gặp
-- Tổng ký tự ≈ 0 → PDF là ảnh scan, cần OCR.
-- Bot bịa dù context có → siết prompt "đừng bịa", đổi model, để `temperature=0`.
-- `ollama` lỗi kết nối → chưa chạy `ollama serve` hoặc chưa pull model.
-- Chạy chậm → máy không có GPU, thử model nhẹ (`qwen2.5:3b`, `nomic-embed-text`).
+## Common problems
+- Total characters ≈ 0 → the PDF is a scanned image, you need OCR.
+- The bot makes things up even though the context has the answer → tighten the "don't make things up" prompt, change the model, keep `temperature=0`.
+- `ollama` connection error → `ollama serve` isn't running or the model wasn't pulled.
+- Slow → the machine has no GPU; try a lighter model (`qwen2.5:3b`, `nomic-embed-text`).
 
-## Nâng cấp
-- `chromadb.PersistentClient(path="./chroma_db")` để khỏi embedding lại.
-- Hiện nguồn: in các chunk context kèm câu trả lời.
+## Upgrades
+- `chromadb.PersistentClient(path="./chroma_db")` so you don't re-embed.
+- Show sources: print the context chunks along with the answer.
 - Hybrid Search: BM25 + cosine.

@@ -2,56 +2,56 @@ from __future__ import annotations
 
 
 class UnionFind:
-    """Disjoint Set Union với union by rank + path compression.
+    """Disjoint Set Union with union by rank + path compression.
 
-    Duy trì một họ tập hợp rời nhau trên các phần tử 0..n-1, hỗ trợ
-    hợp nhất hai tập và kiểm tra hai phần tử có cùng tập hay không
-    trong thời gian khấu hao gần hằng số O(alpha(n)).
+    Maintains a family of disjoint sets over the elements 0..n-1, supporting
+    merging two sets and checking whether two elements are in the same set
+    in nearly constant amortized time, O(alpha(n)).
     """
 
     def __init__(self, n: int) -> None:
-        """Khởi tạo n tập, mỗi phần tử là một tập riêng."""
+        """Create n sets, each element in its own set."""
         self.parent: list[int] = list(range(n))
         self.rank: list[int] = [0] * n
         self.components: int = n
 
     def find(self, x: int) -> int:
-        """Trả về đại diện (root) của tập chứa x, có nén đường đi."""
+        """Return the representative (root) of the set containing x, with path compression."""
         raise NotImplementedError
 
     def union(self, x: int, y: int) -> None:
-        """Hợp nhất hai tập chứa x và y theo rank."""
+        """Merge the sets containing x and y by rank."""
         raise NotImplementedError
 
     def connected(self, x: int, y: int) -> bool:
-        """Trả về True nếu x và y thuộc cùng một tập."""
+        """Return True if x and y are in the same set."""
         raise NotImplementedError
 
     def count(self) -> int:
-        """Trả về số thành phần liên thông (số tập rời nhau) hiện tại."""
+        """Return the current number of connected components (disjoint sets)."""
         raise NotImplementedError
 
 
 class FenwickTree:
-    """Binary Indexed Tree (Fenwick) với API 0-indexed.
+    """Binary Indexed Tree (Fenwick) with a 0-indexed API.
 
-    Hỗ trợ point update và truy vấn tổng tiền tố / tổng đoạn,
-    mỗi thao tác chạy trong O(log n).
+    Supports point update and prefix/range sum queries,
+    each running in O(log n).
     """
 
     def __init__(self, n: int) -> None:
-        """Khởi tạo cây Fenwick cho mảng n phần tử, tất cả bằng 0."""
+        """Create a Fenwick tree for an array of n elements, all zero."""
         self.n: int = n
-        self.tree: list[int] = [0] * (n + 1)  # 1-indexed nội bộ
+        self.tree: list[int] = [0] * (n + 1)  # 1-indexed internally
 
     def update(self, i: int, delta: int) -> None:
-        """Cộng delta vào phần tử tại chỉ số i (0-indexed)."""
+        """Add delta to the element at index i (0-indexed)."""
         raise NotImplementedError
 
     def prefix_sum(self, i: int) -> int:
-        """Trả về tổng các phần tử trong đoạn [0..i] (0-indexed)."""
+        """Return the sum of the elements in the range [0..i] (0-indexed)."""
         raise NotImplementedError
 
     def range_sum(self, left: int, right: int) -> int:
-        """Trả về tổng các phần tử trong đoạn [left..right] (0-indexed)."""
+        """Return the sum of the elements in the range [left..right] (0-indexed)."""
         raise NotImplementedError

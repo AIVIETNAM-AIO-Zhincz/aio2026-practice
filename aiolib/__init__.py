@@ -1,1 +1,1 @@
-"""aiolib — thư viện nhỏ gom các hàm thực hành AIO2026 (có test đi kèm)."""
+"""aiolib — a small library of AIO2026 practice functions (with tests)."""

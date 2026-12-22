@@ -1,2 +1,2 @@
-# Day 05 — demo next-token prediction (Python thuần)
-pytest   # chạy test; bản thân ngram_lm.py không cần thư viện ngoài
+# Day 05 — a next-token prediction demo (plain Python)
+pytest   # run the tests; ngram_lm.py itself needs no external libraries

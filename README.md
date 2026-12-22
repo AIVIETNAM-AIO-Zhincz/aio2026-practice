@@ -1,86 +1,86 @@
 # aio2026-practice
 
-Repo thực hành khoá **AI Việt Nam — AIO 2026** (Basic Python for AI and Data Science) — **code thực hành, chia theo nhánh AI**. Notes lý thuyết lưu ở Obsidian vault.
+Practice repo for the **AI Việt Nam — AIO 2026** course (Basic Python for AI and Data Science) — **practice code, organised by AI branch**. Theory notes are kept in an Obsidian vault.
 
-> 📦 **Project AIO Conquer 2026** (Budget Planner + Agent OS specs) đã **tách sang repo riêng**: [`aio-conquer-2026`](https://github.com/AIVIETNAM-AIO-Zhincz/aio-conquer-2026) — giữ nguyên git history. Repo này giờ chỉ còn **code học theo nhánh AI** + `aiolib` + `agent-os/standards` dùng chung.
+> 📦 The **AIO Conquer 2026 project** (Budget Planner + Agent OS specs) has **moved to its own repo**: [`aio-conquer-2026`](https://github.com/AIVIETNAM-AIO-Zhincz/aio-conquer-2026), with its git history intact. This repo now only holds **learning code by AI branch** + `aiolib` + the shared `agent-os/standards`.
 
-## Phương pháp làm việc — Spec-Driven Development (Agent OS)
+## Way of working — Spec-Driven Development (Agent OS)
 
-Bộ công cụ tối thiểu: **Agent OS (khung) + Claude Code (động cơ) + Git/GitFlow + kỷ luật TDD**.
+A minimal toolset: **Agent OS (the frame) + Claude Code (the engine) + Git/GitFlow + TDD discipline**.
 
-| Thành phần | Vai trò | Loại |
+| Component | Role | Type |
 |---|---|---|
-| **Agent OS** | Standards + spec workflow (đạo diễn); slash command cho Claude Code | Công cụ (cài qua `~/agent-os/scripts/project-install.sh`) |
-| **Claude Code** | Agent thực thi, sinh & sửa code (diễn viên) | Công cụ |
-| **Git / GitFlow** | Branch hiện tại = feature context; cô lập & truy vết | Công cụ (xem `BRANCHING.md`) |
-| **TDD** | Test chứng minh spec đúng — viết test trước, implement sau | **Kỷ luật**, không phải phần mềm |
-| **`CLAUDE.md`** | Context bền vững: lệnh build/test, quy ước môi trường | File |
+| **Agent OS** | Standards + spec workflow (the director); slash commands for Claude Code | Tool (install with `~/agent-os/scripts/project-install.sh`) |
+| **Claude Code** | The agent that writes and edits code (the actor) | Tool |
+| **Git / GitFlow** | Current branch = feature context; isolation and traceability | Tool (see `BRANCHING.md`) |
+| **TDD** | Tests prove the spec is right — write the test first, implement after | **Discipline**, not software |
+| **`CLAUDE.md`** | Lasting context: build/test commands, environment conventions | File |
 
-**Nguyên tắc:** Standards + Spec nói *cái gì* cần đúng → Test *chứng minh* nó đúng → Claude Code *implement*. Luôn tạo **task viết test trước**, rồi mới task implement.
+**Principle:** Standards + Spec say *what* must be true → Tests *prove* it → Claude Code *implements*. Always create the **write-the-test task first**, then the implementation task.
 
-**Phạm vi áp dụng:** Agent OS spec-driven dùng cho **project có spec rõ ràng** — nay nằm ở repo [`aio-conquer-2026`](https://github.com/AIVIETNAM-AIO-Zhincz/aio-conquer-2026). Repo này chỉ giữ **`agent-os/standards/`** (quy ước code dùng chung); code practice theo nhánh AI làm thoải mái, không cần spec.
+**Scope:** spec-driven Agent OS is for **projects with clear specs**, which now live in [`aio-conquer-2026`](https://github.com/AIVIETNAM-AIO-Zhincz/aio-conquer-2026). This repo only keeps **`agent-os/standards/`** (shared code conventions); practice code by AI branch can be written freely, no spec needed.
 
 **Agent OS (v3.0):**
-- `agent-os/standards/` — coding standards của project (được commit, dùng chung cả team).
-- `.claude/commands/agent-os/` — slash command cho Claude Code (`.claude/` **gitignore**; mỗi người tự chạy `project-install.sh` để có).
-- Lệnh chính: `/discover-standards` (rút pattern từ codebase) · `/inject-standards` · `/plan-product` · `/shape-spec`.
+- `agent-os/standards/` — the project's coding standards (committed, shared by the whole team).
+- `.claude/commands/agent-os/` — slash commands for Claude Code (`.claude/` is **gitignored**; everyone runs `project-install.sh` themselves).
+- Main commands: `/discover-standards` (pull patterns from the codebase) · `/inject-standards` · `/plan-product` · `/shape-spec`.
 
-> Cài lại trên máy khác: `cd ~ && git clone https://github.com/buildermethods/agent-os.git && rm -rf ~/agent-os/.git`, rồi trong repo chạy `~/agent-os/scripts/project-install.sh`.
+> Reinstall on another machine: `cd ~ && git clone https://github.com/buildermethods/agent-os.git && rm -rf ~/agent-os/.git`, then run `~/agent-os/scripts/project-install.sh` inside the repo.
 
-## Cấu trúc
+## Structure
 
 ```
-aiolib/                   # Thư viện hàm thực hành (có test) — activations (sigmoid, tanh, ReLU family, ELU, SELU, GELU, SiLU, softplus, softmax), metrics, trig
+aiolib/                   # Practice function library (with tests) — activations (sigmoid, tanh, ReLU family, ELU, SELU, GELU, SiLU, softplus, softmax), metrics, trig
 tests/                    # Test pytest cho aiolib (TDD)
-python-basics/            # Python nền tảng
-│   ├── branching/           # biến, hàm, if-elif-else, ReLU, rule-based chatbot
-│   ├── string-loops/        # for/while, ước lượng Pi/e, Newton sqrt
+python-basics/            # Python fundamentals
+│   ├── branching/           # variables, functions, if-elif-else, ReLU, rule-based chatbot
+│   ├── string-loops/        # for/while, estimating Pi/e, Newton sqrt
 │   └── basic-sql/           # CREATE/INSERT/SELECT/WHERE/JOIN (PostgreSQL)
-data-science/             # Dữ liệu & phân tích
+data-science/             # Data and analysis
 │   └── tabular-timeseries/  # Pandas, time-series
-machine-learning/         # Học máy
+machine-learning/         # Machine learning
 │   ├── decision_tree.ipynb
-│   ├── activation-functions/        # sigmoid, tanh, ReLU, ELU, GELU, softmax... + đồ thị
+│   ├── activation-functions/        # sigmoid, tanh, ReLU, ELU, GELU, softmax... + plots
 │   ├── multi-label-classification/  # Binary Relevance, C2AE
 │   └── continual-learning/          # Split MNIST
 nlp-llm/                  # NLP & LLM
 │   └── keep-track/          # day03 vector search + RAG, day04 chatbot RAG, day05 n-gram LM
-agent-os/standards/       # Coding standards dùng chung (Agent OS)
-slides/                   # Slide buổi học (gitignore — chỉ giữ README)
+agent-os/standards/       # Shared coding standards (Agent OS)
+slides/                   # Lesson slides (gitignored — only the README is kept)
 .github/workflows/ci.yml  # CI: lint + format check + test
 ```
 
-> Project Conquer (Budget Planner, 40 specs) đã chuyển sang repo [`aio-conquer-2026`](https://github.com/AIVIETNAM-AIO-Zhincz/aio-conquer-2026).
+> The Conquer project (Budget Planner, 40 specs) moved to [`aio-conquer-2026`](https://github.com/AIVIETNAM-AIO-Zhincz/aio-conquer-2026).
 
-## Môi trường
+## Environment
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt          # thư viện chạy notebook
-pip install -r requirements-dev.txt      # công cụ dev (ruff, pytest, pre-commit)
-pre-commit install                       # bật hook chặn lỗi trước khi commit
+pip install -r requirements.txt          # libraries for running the notebooks
+pip install -r requirements-dev.txt      # dev tools (ruff, pytest, pre-commit)
+pre-commit install                       # turn on the hook that blocks bad commits
 ```
 
-Runtime ghim ở `.python-version` (Python 3.10).
+The runtime is pinned in `.python-version` (Python 3.10).
 
-## Chất lượng code & CI
+## Code quality and CI
 
-Quy chuẩn chạy **cả ở local lẫn CI** (tránh "lint trên máy tôi thì pass"):
+The same checks run **locally and in CI** (so "the lint passes on my machine" can't happen):
 
 ```bash
 ruff check .          # lint
-ruff format .         # format (tương thích Black, line-length 100)
-pytest                # chạy test
+ruff format .         # format (Black-compatible, line-length 100)
+pytest                # run tests
 ```
 
-- **Pre-commit** (`.pre-commit-config.yaml`): tự lint/format + dọn whitespace/EOF khi commit.
-- **GitHub Actions** (`.github/workflows/ci.yml`): trên push/PR vào `production`/`develop` → `ruff check` → `ruff format --check` → `pytest`.
-- **TDD:** viết test trước trong `tests/` (`test_*.py`), implement trong `aiolib/` sau.
+- **Pre-commit** (`.pre-commit-config.yaml`): lints/formats and cleans whitespace/EOF on commit.
+- **GitHub Actions** (`.github/workflows/ci.yml`): on push/PR to `production`/`develop` → `ruff check` → `ruff format --check` → `pytest`.
+- **TDD:** write tests first in `tests/` (`test_*.py`), implement in `aiolib/` afterwards.
 
-> Checklist nền tảng khi khởi tạo repo: xem note `DevProd 5 - Repo Setup Checklist` trong Obsidian vault.
+> Repo setup checklist: see the note `DevProd 5 - Repo Setup Checklist` in the Obsidian vault.
 
-## Tiến độ Module 1 (theo lịch khoá học)
+## Module 1 progress (following the course schedule)
 
 - [x] W01 — Reading & StudyGuide, Tabular/Time-series, Basic Python, SQL, String & Loops
 - [ ] W02 — Image/Video · List · SQL Retrieval · Dictionary/Histogram · Coding Methodology

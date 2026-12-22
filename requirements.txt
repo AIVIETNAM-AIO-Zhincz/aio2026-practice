@@ -2,5 +2,5 @@ numpy
 pandas
 matplotlib
 jupyter
-scikit-learn==1.6.1  # bản đã chạy demo M05 cùng scikit-multilearn
+scikit-learn==1.6.1  # the version the M05 demo was run with, along with scikit-multilearn
 scikit-multilearn==0.2.0

@@ -1,8 +1,8 @@
-"""Độ đo đánh giá mô hình phân loại — TA-Exercise M01W01 (F1-Score)."""
+"""Classification metrics — course exercise M01W01 (F1-Score)."""
 
 
 def _check_count(name: str, value: object) -> int:
-    """Xác thực một tham số đếm: phải là int (không phải bool) và không âm."""
+    """Validate a count parameter: must be an int (not a bool) and non-negative."""
     if isinstance(value, bool) or not isinstance(value, int):
         raise TypeError(f"{name} must be int")
     if value < 0:
@@ -11,10 +11,10 @@ def _check_count(name: str, value: object) -> int:
 
 
 def calculate_f1_score(tp: int, fp: int, fn: int) -> float:
-    """Tính F1-Score từ true positive / false positive / false negative.
+    """Compute the F1-Score from true positives / false positives / false negatives.
 
-    F1 = 2 * P * R / (P + R), với P = TP/(TP+FP), R = TP/(TP+FN).
-    Trả 0.0 khi không thể tính (mẫu số 0 hoặc TP = 0).
+    F1 = 2 * P * R / (P + R), where P = TP/(TP+FP) and R = TP/(TP+FN).
+    Returns 0.0 when it can't be computed (zero denominator or TP = 0).
     """
     _check_count("tp", tp)
     _check_count("fp", fp)

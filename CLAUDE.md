@@ -1,44 +1,44 @@
 # CLAUDE.md
 
-Hướng dẫn cho Claude Code khi làm việc trong repo này.
+Guidance for Claude Code when working in this repo.
 
-## Dự án
+## Project
 
-Repo thực hành khoá **AI Việt Nam — AIO 2026** (Basic Python for AI and Data Science) — chứa **code thực hành theo từng buổi học**.
+Practice repo for the **AI Việt Nam — AIO 2026** course (Basic Python for AI and Data Science). It holds the **practice code from each lesson**.
 
-Notes lý thuyết nằm ở Obsidian vault (ngoài repo).
+Theory notes live in an Obsidian vault (outside the repo).
 
-> Project **AIO Conquer 2026** (Budget Planner + Agent OS specs) đã tách sang repo riêng: `aio-conquer-2026` (https://github.com/AIVIETNAM-AIO-Zhincz/aio-conquer-2026).
+> The **AIO Conquer 2026** project (Budget Planner + Agent OS specs) moved to its own repo: `aio-conquer-2026` (https://github.com/AIVIETNAM-AIO-Zhincz/aio-conquer-2026).
 
-## Cấu trúc
+## Structure
 
 ```
 python-basics/           # branching, string-loops, basic-sql  (.py + .ipynb)
 data-science/            # tabular-timeseries (pandas)
 machine-learning/        # decision_tree, multi-label-classification
 nlp-llm/                 # keep-track: vector search, RAG, chatbot, n-gram
-agent-os/standards/      # coding standards dùng chung (Agent OS)
+agent-os/standards/      # shared coding standards (Agent OS)
 ```
 
-Chia theo **nhánh AI** (không theo module/tuần). Code mới đặt vào `{nhánh}/{chủ-đề}/`; nhánh mới (vd `computer-vision/`) tạo khi cần.
+Organised by **AI branch** (not by module or week). Put new code in `{branch}/{topic}/`; create a new branch folder (e.g. `computer-vision/`) when needed.
 
-## Quy trình Git — GitFlow (BẮT BUỘC tuân theo)
+## Git workflow — GitFlow (REQUIRED)
 
-Xem `BRANCHING.md`. Tóm tắt:
+See `BRANCHING.md`. In short:
 
-- `production` — nhánh ổn định (default), chỉ nhận release/hotfix, gắn tag `vX.Y.Z`.
-- `develop` — nhánh tích hợp, **làm việc hằng ngày ở đây**.
-- `feature/*` (từ `develop`) · `release/*` (từ `develop`) · `hotfix/*` (từ `production`).
+- `production` — the stable branch (default); takes only releases/hotfixes, tagged `vX.Y.Z`.
+- `develop` — the integration branch; **day-to-day work happens here**.
+- `feature/*` (from `develop`) · `release/*` (from `develop`) · `hotfix/*` (from `production`).
 
-**KHÔNG commit thẳng vào `production`.** Tính năng mới → tạo `feature/*` từ `develop`. Chỉ commit/push khi người dùng yêu cầu.
+**Do NOT commit straight to `production`.** New feature → create `feature/*` from `develop`. Commit/push only when the user asks.
 
-## Quy ước
+## Conventions
 
-- Python: viết code rõ ràng, docstring tiếng Việt ngắn gọn cho hàm; ưu tiên ví dụ chạy được, in kết quả kỳ vọng kèm comment.
-- Notebook `.ipynb`: Colab-friendly (dùng thư viện có sẵn; SQL minh hoạ bằng `sqlite3`, ghi chú khác biệt PostgreSQL).
-- `.gitignore` đã loại dữ liệu nặng (`*.csv`, `*.parquet`, `data/`, `models/`) — không commit dữ liệu lớn.
+- Python: write clear code, short English docstrings for functions; prefer runnable examples that print the expected result in a comment.
+- `.ipynb` notebooks: Colab-friendly (use preinstalled libraries; show SQL with `sqlite3` and note the PostgreSQL differences).
+- `.gitignore` already excludes heavy data (`*.csv`, `*.parquet`, `data/`, `models/`) — don't commit large data.
 
-## Môi trường
+## Environment
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
@@ -47,38 +47,38 @@ pip install -r requirements.txt
 
 ## Coding Standards
 
-Định nghĩa một lần, agent tuân theo cho mọi spec/code ("standards layer" của Agent OS — xem `agent-os/standards/`).
+Defined once and followed by the agent for every spec and piece of code (the Agent OS "standards layer" — see `agent-os/standards/`).
 
 **Python**
-- Tuân thủ **PEP 8**; thụt lề 4 dấu cách; dòng tối đa ~100 ký tự.
-- Đặt tên: `snake_case` cho hàm/biến, `PascalCase` cho class, `UPPER_SNAKE` cho hằng số.
-- **Type hint** cho tham số và giá trị trả về của hàm public.
-- **Docstring** tiếng Việt ngắn gọn cho mỗi hàm/class (mô tả mục đích, input/output).
-- Ưu tiên hàm thuần (pure function), dễ test; tránh side-effect ẩn.
-- `if __name__ == "__main__":` cho phần demo/chạy thử, không để code chạy ở cấp module.
+- Follow **PEP 8**; 4-space indent; lines up to ~100 characters.
+- Naming: `snake_case` for functions/variables, `PascalCase` for classes, `UPPER_SNAKE` for constants.
+- **Type hints** on parameters and return values of public functions.
+- Short English **docstring** for every function/class (purpose, input/output).
+- Prefer pure functions that are easy to test; avoid hidden side effects.
+- Use `if __name__ == "__main__":` for demos; don't run code at module level.
 
-**Cấu trúc & thư viện**
-- Mỗi chủ đề một thư mục `{nhánh-AI}/{chủ-đề}/`.
-- Thư viện nền: NumPy, Pandas (Polars/DuckDB khi cần hiệu năng). Không thêm dependency mới khi chưa cần (YAGNI).
-- Dữ liệu nặng không commit (`.gitignore` đã cấu hình).
+**Structure and libraries**
+- One folder per topic: `{ai-branch}/{topic}/`.
+- Base libraries: NumPy, Pandas (Polars/DuckDB when performance matters). Don't add a new dependency until it's needed (YAGNI).
+- Don't commit heavy data (`.gitignore` is already set up).
 
 **Test (TDD)**
-- Test đặt cùng cấp hoặc trong `tests/`, đặt tên `test_*.py`, chạy bằng `pytest`.
-- Viết test **trước**; mỗi hàm có ít nhất một test cho case thường + case biên.
+- Put tests next to the code or in `tests/`, name them `test_*.py`, run with `pytest`.
+- Write tests **first**; every function gets at least one normal case and one edge case.
 
 **Notebook**
-- Colab-friendly: dùng thư viện có sẵn; SQL minh hoạ bằng `sqlite3`, ghi chú khác biệt PostgreSQL.
-- Cell markdown mô tả ngắn trước mỗi cụm code; in kết quả kỳ vọng kèm comment.
+- Colab-friendly: use preinstalled libraries; show SQL with `sqlite3` and note the PostgreSQL differences.
+- A short markdown cell before each block of code; print the expected result in a comment.
 
-> Standards chi tiết quản lý bằng **Agent OS** ở `agent-os/standards/` (chạy `/discover-standards` để rút pattern từ codebase, `/inject-standards` để nạp vào context).
+> Detailed standards are managed with **Agent OS** in `agent-os/standards/` (run `/discover-standards` to pull patterns out of the codebase, `/inject-standards` to load them into context).
 
 ## Commit message
 
-Tiếng Anh ngắn gọn theo Conventional Commits khi hợp lý (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`).
+Short English messages following Conventional Commits where it makes sense (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`).
 
 ## Agent OS
 
-Repo dùng **Agent OS v3.0** (thay Spec Kit) cho spec-driven development:
-- `agent-os/standards/` — coding standards (commit, dùng chung team).
-- `.claude/commands/agent-os/` — slash command cho Claude Code (`.claude/` gitignore; chạy `~/agent-os/scripts/project-install.sh` để cài lại).
-- Lệnh: `/discover-standards` · `/inject-standards` · `/index-standards` · `/plan-product` · `/shape-spec`.
+The repo uses **Agent OS v3.0** (replacing Spec Kit) for spec-driven development:
+- `agent-os/standards/` — coding standards (committed, shared by the team).
+- `.claude/commands/agent-os/` — slash commands for Claude Code (`.claude/` is gitignored; run `~/agent-os/scripts/project-install.sh` to reinstall).
+- Commands: `/discover-standards` · `/inject-standards` · `/index-standards` · `/plan-product` · `/shape-spec`.

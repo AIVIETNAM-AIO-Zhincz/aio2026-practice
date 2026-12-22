@@ -2,48 +2,48 @@ from __future__ import annotations
 
 
 def edit_distance(a: str, b: str) -> int:
-    """Tính khoảng cách Levenshtein giữa hai chuỗi.
+    """Compute the Levenshtein distance between two strings.
 
-    Số phép chèn / xoá / thay tối thiểu để biến ``a`` thành ``b``.
-    Độ phức tạp mong muốn: O(|a| * |b|) thời gian.
+    The minimum number of insertions / deletions / substitutions to turn ``a`` into ``b``.
+    Target complexity: O(|a| * |b|) time.
 
     Args:
-        a: Chuỗi nguồn.
-        b: Chuỗi đích.
+        a: The source string.
+        b: The target string.
 
     Returns:
-        Khoảng cách chỉnh sửa (số nguyên không âm).
+        The edit distance (a non-negative integer).
     """
     raise NotImplementedError
 
 
 def longest_common_subsequence(a: str, b: str) -> int:
-    """Trả về độ dài dãy con chung dài nhất (LCS) của hai chuỗi.
+    """Return the length of the longest common subsequence (LCS) of two strings.
 
-    Dãy con không nhất thiết liên tiếp nhưng phải giữ thứ tự.
-    Độ phức tạp mong muốn: O(|a| * |b|) thời gian.
+    A subsequence need not be contiguous but must keep the order.
+    Target complexity: O(|a| * |b|) time.
 
     Args:
-        a: Chuỗi thứ nhất.
-        b: Chuỗi thứ hai.
+        a: The first string.
+        b: The second string.
 
     Returns:
-        Độ dài LCS (số nguyên không âm).
+        The LCS length (a non-negative integer).
     """
     raise NotImplementedError
 
 
 def tsp_bitmask(dist: list[list[int]]) -> int:
-    """Chi phí chu trình Hamilton nhỏ nhất bắt đầu và kết thúc tại đỉnh 0.
+    """Minimum-cost Hamiltonian cycle starting and ending at vertex 0.
 
-    Giải bằng DP bitmask (Held-Karp), phù hợp n nhỏ (n <= ~12).
-    Độ phức tạp mong muốn: O(2^n * n^2) thời gian.
+    Solve with bitmask DP (Held-Karp), suitable for small n (n <= ~12).
+    Target complexity: O(2^n * n^2) time.
 
     Args:
-        dist: Ma trận khoảng cách vuông n x n, dist[i][j] là chi phí đi
-            từ đỉnh i tới đỉnh j.
+        dist: A square n x n distance matrix, where dist[i][j] is the cost of going
+            from vertex i to vertex j.
 
     Returns:
-        Chi phí chu trình nhỏ nhất.
+        The minimum cycle cost.
     """
     raise NotImplementedError

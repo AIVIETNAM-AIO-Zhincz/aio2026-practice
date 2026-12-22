@@ -1,7 +1,8 @@
-"""Tìm ảnh tương đồng với OpenCV (Day 03).
+"""Find similar images with OpenCV (Day 03).
 
-Mỗi ảnh -> ảnh xám -> resize 64x64 -> duỗi phẳng thành vector -> chuẩn hóa [0,1]
--> so khoảng cách với ảnh query. L1/L2 nhỏ nhất, hoặc cosine lớn nhất = giống nhất.
+Each image -> grayscale -> resize to 64x64 -> flatten into a vector -> normalise to [0,1]
+-> compare its distance with the query image. The smallest L1/L2, or the largest cosine,
+is the closest match.
 """
 
 import os
@@ -13,18 +14,18 @@ SUPPORTED = (".jpg", ".jpeg", ".png", ".bmp", ".webp")
 
 
 def process_image(path, size=(64, 64)):
-    """Đọc 1 ảnh -> vector đặc trưng đã chuẩn hóa về [0,1]."""
-    img = cv2.imread(path, cv2.IMREAD_GRAYSCALE)  # đọc thẳng ảnh xám
-    if img is None:  # file thiếu hoặc hỏng
-        raise ValueError(f"Không đọc được ảnh: {path}")
-    img = cv2.resize(img, size)  # đưa mọi ảnh về cùng kích thước
+    """Read one image -> a feature vector normalised to [0,1]."""
+    img = cv2.imread(path, cv2.IMREAD_GRAYSCALE)  # read straight to grayscale
+    if img is None:  # the file is missing or corrupt
+        raise ValueError(f"Could not read the image: {path}")
+    img = cv2.resize(img, size)  # bring every image to the same size
     return img.flatten().astype(float) / 255.0  # 2D -> 1D, pixel [0,255] -> [0,1]
 
 
 def search_similar(query_path, dataset_dir, size=(64, 64), metric="l2", top_k=3):
-    """Quét cả thư mục, trả về top_k (tên_file, điểm) ảnh giống ảnh query nhất."""
+    """Scan the whole folder and return the top_k (file_name, score) closest to the query."""
     fn = {"l1": l1_distance, "l2": l2_distance, "cosine": cosine_similarity}[metric]
-    higher_better = metric == "cosine"  # cosine cao = giống; L1/L2 thấp = giống
+    higher_better = metric == "cosine"  # cosine high = similar; L1/L2 low = similar
     q = process_image(query_path, size)
 
     results = []
@@ -34,7 +35,7 @@ def search_similar(query_path, dataset_dir, size=(64, 64), metric="l2", top_k=3)
         try:
             v = process_image(os.path.join(dataset_dir, name), size)
         except ValueError:
-            continue  # ảnh hỏng thì bỏ qua, đừng làm dừng cả vòng
+            continue  # skip a corrupt image, don't stop the whole loop
         results.append((name, fn(q, v)))
 
     results.sort(key=lambda x: x[1], reverse=higher_better)

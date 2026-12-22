@@ -1,9 +1,9 @@
 # Database Migrations (Alembic)
 
-- Quản lý schema bằng **Alembic**; **không** đổi schema thủ công trên DB.
-- Mỗi thay đổi schema = **một revision** mới; message rõ nghĩa (`-m "add transaction table"`).
-- Ưu tiên **`--autogenerate`** từ SQLAlchemy metadata, **review** file sinh ra trước khi chạy.
-- **Không sửa** migration đã được apply/commit; cần đổi thì tạo revision mới.
-- `alembic/env.py` trỏ tới `target_metadata` của models + lấy URL từ config (không hardcode).
-- Áp dụng: `alembic upgrade head`; xem lịch sử: `alembic history`.
-- Model & migration phải đồng bộ — chạy `--autogenerate` ra "no changes" nghĩa là khớp.
+- Manage the schema with **Alembic**; **never** change the schema by hand on the DB.
+- Every schema change = **one new revision**, with a meaningful message (`-m "add transaction table"`).
+- Prefer **`--autogenerate`** from the SQLAlchemy metadata, and **review** the generated file before running it.
+- **Never edit** a migration that has been applied or committed; create a new revision instead.
+- `alembic/env.py` points to the models' `target_metadata` and reads the URL from config (not hardcoded).
+- Apply with `alembic upgrade head`; see history with `alembic history`.
+- Models and migrations must stay in sync — `--autogenerate` reporting "no changes" means they match.
