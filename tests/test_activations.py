@@ -6,7 +6,13 @@ from aiolib.activations import (
     calculate_activation_function,
     elu,
     gelu,
+    gelu_tanh,
+    hard_sigmoid,
+    hard_swish,
     leaky_relu,
+    log_softmax,
+    mish,
+    prelu,
     relu,
     selu,
     sigmoid,
@@ -86,9 +92,50 @@ def test_silu_and_softplus():
     assert silu(0) == 0.0
     assert round(silu(1), 4) == 0.7311
     assert softplus(0) == pytest.approx(math.log(2))
-    assert softplus(1000) == pytest.approx(1000)  # không tràn số
+    assert softplus(1000) == pytest.approx(1000)  # no overflow
 
 
 def test_dispatch_new_functions():
-    for name in ("tanh", "leaky_relu", "selu", "gelu", "silu", "softplus"):
+    for name in (
+        "tanh",
+        "leaky_relu",
+        "selu",
+        "gelu",
+        "silu",
+        "softplus",
+        "prelu",
+        "mish",
+        "hard_swish",
+        "gelu_tanh",
+    ):
         assert calculate_activation_function(1.0, name) is not None
+
+
+def test_prelu():
+    assert prelu(2) == 2
+    assert prelu(-2) == pytest.approx(-0.5)  # default alpha is 0.25
+    assert prelu(-2, alpha=0.1) == pytest.approx(-0.2)
+
+
+def test_mish():
+    assert mish(0) == 0.0
+    assert round(mish(1), 4) == 0.8651
+
+
+def test_hard_sigmoid_and_hard_swish():
+    assert hard_sigmoid(-5) == 0.0
+    assert hard_sigmoid(5) == 1.0
+    assert hard_sigmoid(0) == pytest.approx(0.5)
+    assert hard_swish(0) == 0.0
+    assert hard_swish(1) == pytest.approx(1 * (1 / 6 + 0.5))
+
+
+def test_gelu_tanh_close_to_gelu():
+    for x in (-2.0, -0.5, 0.0, 1.0, 3.0):
+        assert gelu_tanh(x) == pytest.approx(gelu(x), abs=1e-2)
+
+
+def test_log_softmax():
+    xs = [1.0, 2.0, 3.0]
+    assert [math.exp(v) for v in log_softmax(xs)] == pytest.approx(softmax(xs))
+    assert log_softmax([1000.0, 1000.0]) == pytest.approx([-math.log(2)] * 2)  # numerically stable
