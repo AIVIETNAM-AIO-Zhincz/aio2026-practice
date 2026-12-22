@@ -1,4 +1,4 @@
-"""Test pytest cho A03 — Correctness & Proofs (property-based)."""
+"""Pytest tests for A03 — Correctness & Proofs (property-based)."""
 
 import math
 import random
