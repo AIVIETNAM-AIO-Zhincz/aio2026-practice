@@ -15,7 +15,7 @@ ignore = []
 
 [tool.ruff.lint.per-file-ignores]
 # Notebook gốc của khoá: giữ nguyên code, bỏ qua lỗi trình bày
-"M05-multi-label-classification/**/*.ipynb" = ["E402", "E501", "UP008"]
+"machine-learning/multi-label-classification/**/*.ipynb" = ["E402", "E501", "UP008"]
 
 # Format dùng `ruff format` (tương thích Black, cùng line-length 100) — một formatter duy nhất.
 

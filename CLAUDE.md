@@ -13,14 +13,14 @@ Notes lý thuyết nằm ở Obsidian vault (ngoài repo).
 ## Cấu trúc
 
 ```
-M01-python-basics/W01/   # Module 1 - mỗi thư mục con là 1 buổi
-├── 03_branching/        # if-elif-else, ReLU, chatbot   (.py + .ipynb)
-├── 04_basic_sql/        # SQL: sqlite cho Colab + .sql gốc PostgreSQL
-└── 05_string_loops/     # for/while, Pi/e, Newton sqrt  (.py + .ipynb)
+python-basics/           # branching, string-loops, basic-sql  (.py + .ipynb)
+data-science/            # tabular-timeseries (pandas)
+machine-learning/        # decision_tree, multi-label-classification
+nlp-llm/                 # keep-track: vector search, RAG, chatbot, n-gram
 agent-os/standards/      # coding standards dùng chung (Agent OS)
 ```
 
-Đặt code buổi mới theo mẫu: `M{NN}-.../W{NN}/{thứ tự}_{chủ đề}/`.
+Chia theo **nhánh AI** (không theo module/tuần). Code mới đặt vào `{nhánh}/{chủ-đề}/`; nhánh mới (vd `computer-vision/`) tạo khi cần.
 
 ## Quy trình Git — GitFlow (BẮT BUỘC tuân theo)
 
@@ -58,7 +58,7 @@ pip install -r requirements.txt
 - `if __name__ == "__main__":` cho phần demo/chạy thử, không để code chạy ở cấp module.
 
 **Cấu trúc & thư viện**
-- Mỗi buổi học một thư mục `M{NN}-.../W{NN}/{thứ tự}_{chủ đề}/`.
+- Mỗi chủ đề một thư mục `{nhánh-AI}/{chủ-đề}/`.
 - Thư viện nền: NumPy, Pandas (Polars/DuckDB khi cần hiệu năng). Không thêm dependency mới khi chưa cần (YAGNI).
 - Dữ liệu nặng không commit (`.gitignore` đã cấu hình).
 

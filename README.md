@@ -18,7 +18,7 @@ Bộ công cụ tối thiểu: **Agent OS (khung) + Claude Code (động cơ) + 
 
 **Nguyên tắc:** Standards + Spec nói *cái gì* cần đúng → Test *chứng minh* nó đúng → Claude Code *implement*. Luôn tạo **task viết test trước**, rồi mới task implement.
 
-**Phạm vi áp dụng:** Agent OS spec-driven dùng cho **project có spec rõ ràng** — nay nằm ở repo [`aio-conquer-2026`](https://github.com/AIVIETNAM-AIO-Zhincz/aio-conquer-2026). Repo này chỉ giữ **`agent-os/standards/`** (quy ước code dùng chung); code practice theo buổi (`M01-.../`) làm thoải mái, không cần spec.
+**Phạm vi áp dụng:** Agent OS spec-driven dùng cho **project có spec rõ ràng** — nay nằm ở repo [`aio-conquer-2026`](https://github.com/AIVIETNAM-AIO-Zhincz/aio-conquer-2026). Repo này chỉ giữ **`agent-os/standards/`** (quy ước code dùng chung); code practice theo nhánh AI làm thoải mái, không cần spec.
 
 **Agent OS (v3.0):**
 - `agent-os/standards/` — coding standards của project (được commit, dùng chung cả team).
@@ -32,11 +32,10 @@ Bộ công cụ tối thiểu: **Agent OS (khung) + Claude Code (động cơ) + 
 ```
 aiolib/                   # Thư viện hàm thực hành (có test) — activations, metrics, trig
 tests/                    # Test pytest cho aiolib (TDD)
-M01-python-basics/        # Module 1 — Toán cơ bản & lập trình Python (02/06 → 05/07/2026)
-└── W01/
-    ├── 03_branching/        # biến, hàm, if-elif-else, ReLU, rule-based chatbot
-    ├── 04_basic_sql/        # CREATE/INSERT/SELECT/WHERE/JOIN (PostgreSQL)
-    └── 05_string_loops/     # for/while, range, accumulator, ước lượng Pi/e, Newton sqrt
+python-basics/            # Python nền tảng: branching, string-loops, basic-sql
+data-science/             # Pandas, tabular, time-series
+machine-learning/         # Decision tree, multi-label classification
+nlp-llm/                  # KEEP TRACK: vector search, RAG, chatbot, n-gram LM
 agent-os/standards/       # Coding standards dùng chung (Agent OS)
 slides/                   # Slide buổi học (gitignore — chỉ giữ README)
 .github/workflows/ci.yml  # CI: lint + format check + test
