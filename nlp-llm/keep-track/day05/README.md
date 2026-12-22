@@ -11,8 +11,9 @@ Buổi lý thuyết LLMs (Pre-training GPT). Để minh họa ý cốt lõi — 
 
 ```python
 from ngram_lm import build_model, tokenize, predict_next
+
 model = build_model(tokenize("tích tiểu thành đại . tích tiểu thành đại"), n=4)
-predict_next(model, ["tích", "tiểu", "thành"])   # -> "đại"
+predict_next(model, ["tích", "tiểu", "thành"])  # -> "đại"
 ```
 
 ## Chạy
