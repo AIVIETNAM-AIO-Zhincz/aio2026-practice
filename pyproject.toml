@@ -16,6 +16,8 @@ ignore = []
 [tool.ruff.lint.per-file-ignores]
 # The course's original notebooks: keep the code as is, ignore formatting errors
 "machine-learning/multi-label-classification/**/*.ipynb" = ["E402", "E501", "UP008"]
+# Course-provided hint notebook: keep the original code (stubs included) as is
+"computer-vision/**/*.ipynb" = ["E402", "E501", "F401", "F404", "F841", "I001", "UP006", "UP035"]
 
 # Formatting uses `ruff format` (Black-compatible, same line-length 100) — a single formatter.
 

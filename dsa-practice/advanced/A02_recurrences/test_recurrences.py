@@ -1,4 +1,4 @@
-"""Test pytest cho A02 — Recurrences & Master Theorem.
+"""Pytest tests for A02 — Recurrences & Master Theorem.
 
 Run: `pytest advanced/A02_recurrences` from `dsa-practice/`.
 """

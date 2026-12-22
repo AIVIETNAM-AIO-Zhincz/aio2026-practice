@@ -31,7 +31,7 @@ A minimal toolset: **Agent OS (the frame) + Claude Code (the engine) + Git/GitFl
 
 ```
 aiolib/                   # Practice function library (with tests) — activations (sigmoid, tanh, ReLU family, ELU, SELU, GELU, SiLU, softplus, softmax), metrics, trig
-tests/                    # Test pytest cho aiolib (TDD)
+tests/                    # Pytest tests for aiolib (TDD)
 python-basics/            # Python fundamentals
 │   ├── branching/           # variables, functions, if-elif-else, ReLU, rule-based chatbot
 │   ├── string-loops/        # for/while, estimating Pi/e, Newton sqrt
@@ -39,6 +39,8 @@ python-basics/            # Python fundamentals
 │   └── streamlit-apps/      # factorial, power, student-score apps
 data-science/             # Data and analysis
 │   └── tabular-timeseries/  # Pandas, time-series
+computer-vision/          # Computer vision
+│   └── lsvit-hmdb51/        # LS-ViT video action recognition on HMDB51 (hint notebook with TODOs)
 machine-learning/         # Machine learning
 │   ├── decision_tree.ipynb
 │   ├── activation-functions/        # sigmoid, tanh, ReLU, ELU, GELU, softmax... + plots

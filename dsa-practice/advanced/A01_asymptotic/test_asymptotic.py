@@ -1,4 +1,4 @@
-"""Test pytest cho A01 — Asymptotic Analysis.
+"""Pytest tests for A01 — Asymptotic Analysis.
 
 Run: `pytest advanced/A01_asymptotic` from the `dsa-practice/` folder.
 """

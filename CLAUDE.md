@@ -15,12 +15,13 @@ Theory notes live in an Obsidian vault (outside the repo).
 ```
 python-basics/           # branching, string-loops, basic-sql, streamlit-apps  (.py + .ipynb)
 data-science/            # tabular-timeseries (pandas)
+computer-vision/         # lsvit-hmdb51 (video action recognition)
 machine-learning/        # decision_tree, multi-label-classification
 nlp-llm/                 # text-preprocessing, keep-track: vector search, RAG, chatbot, n-gram
 agent-os/standards/      # shared coding standards (Agent OS)
 ```
 
-Organised by **AI branch** (not by module or week). Put new code in `{branch}/{topic}/`; create a new branch folder (e.g. `computer-vision/`) when needed.
+Organised by **AI branch** (not by module or week). Put new code in `{branch}/{topic}/`; create a new branch folder when needed.
 
 ## Git workflow — GitFlow (REQUIRED)
 

@@ -1,4 +1,4 @@
-"""Test pytest cho A04 — Amortized Analysis."""
+"""Pytest tests for A04 — Amortized Analysis."""
 
 import pytest
 from amortized import binary_counter_total_flips, dynamic_array_total_cost, stack_ops_cost

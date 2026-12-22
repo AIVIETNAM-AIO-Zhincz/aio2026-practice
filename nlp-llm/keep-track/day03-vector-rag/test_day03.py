@@ -22,7 +22,7 @@ def test_cosine():
     assert cosine_similarity([0, 0], [1, 2]) == 0.0  # zero vector -> 0, not nan
 
 
-def test_cosine_scores_xep_hang():
+def test_cosine_scores_ranking():
     db = np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]])
     scores = cosine_similarity_scores([1.0, 0.0], db)
     assert np.argmax(scores) == 0  # closest to row 0
