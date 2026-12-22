@@ -13,10 +13,10 @@ Theory notes live in an Obsidian vault (outside the repo).
 ## Structure
 
 ```
-python-basics/           # branching, string-loops, basic-sql  (.py + .ipynb)
+python-basics/           # branching, string-loops, basic-sql, streamlit-apps  (.py + .ipynb)
 data-science/            # tabular-timeseries (pandas)
 machine-learning/        # decision_tree, multi-label-classification
-nlp-llm/                 # keep-track: vector search, RAG, chatbot, n-gram
+nlp-llm/                 # text-preprocessing, keep-track: vector search, RAG, chatbot, n-gram
 agent-os/standards/      # shared coding standards (Agent OS)
 ```
 

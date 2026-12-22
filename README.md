@@ -35,7 +35,8 @@ tests/                    # Test pytest cho aiolib (TDD)
 python-basics/            # Python fundamentals
 │   ├── branching/           # variables, functions, if-elif-else, ReLU, rule-based chatbot
 │   ├── string-loops/        # for/while, estimating Pi/e, Newton sqrt
-│   └── basic-sql/           # CREATE/INSERT/SELECT/WHERE/JOIN (PostgreSQL)
+│   ├── basic-sql/           # CREATE/INSERT/SELECT/WHERE/JOIN (PostgreSQL)
+│   └── streamlit-apps/      # factorial, power, student-score apps
 data-science/             # Data and analysis
 │   └── tabular-timeseries/  # Pandas, time-series
 machine-learning/         # Machine learning
@@ -44,6 +45,7 @@ machine-learning/         # Machine learning
 │   ├── multi-label-classification/  # Binary Relevance, C2AE
 │   └── continual-learning/          # Split MNIST
 nlp-llm/                  # NLP & LLM
+│   ├── text-preprocessing/  # web scraping + NLP preprocessing pipeline + Streamlit app
 │   └── keep-track/          # day03 vector search + RAG, day04 chatbot RAG, day05 n-gram LM
 agent-os/standards/       # Shared coding standards (Agent OS)
 slides/                   # Lesson slides (gitignored — only the README is kept)
