@@ -1,6 +1,6 @@
-"""Bài luyện tập A04 — Amortized Analysis.
+"""Exercise A04 — Amortized Analysis.
 
-Tự cài thân các hàm. Chạy từ `dsa-practice/`:
+Implement the function bodies yourself. Run from `dsa-practice/`:
     pytest advanced/A04_amortized
 """
 
@@ -8,33 +8,33 @@ from __future__ import annotations
 
 
 def dynamic_array_total_cost(n: int) -> int:
-    """Tổng chi phí khi append n phần tử vào mảng động (nhân đôi capacity).
+    """Total cost of appending n elements to a dynamic array (capacity doubling).
 
-    Mô hình chi phí: capacity khởi đầu 1.
-        - append khi còn chỗ (size < capacity): chi phí 1 (ghi).
-        - append khi đầy (size == capacity): cấp capacity*2, copy `size` phần tử
-          (chi phí size) rồi ghi (chi phí 1) -> tổng size + 1.
-    Trả về tổng chi phí của n lần append (n >= 0). Kỳ vọng: tổng <= 3n (khấu hao O(1)).
+    Cost model: initial capacity is 1.
+        - append when there is room (size < capacity): cost 1 (the write).
+        - append when full (size == capacity): allocate capacity*2, copy `size` elements
+          (cost size) then write (cost 1) -> total size + 1.
+    Return the total cost of n appends (n >= 0). Expected: total <= 3n (amortized O(1)).
     """
-    raise NotImplementedError("TODO: mô phỏng n append với capacity nhân đôi, cộng chi phí")
+    raise NotImplementedError("TODO: simulate n appends with capacity doubling, add up the cost")
 
 
 def binary_counter_total_flips(n: int) -> int:
-    """Tổng số lần lật bit khi increment bộ đếm nhị phân n lần từ 0.
+    """Total number of bit flips when incrementing a binary counter n times from 0.
 
-    Mỗi increment: lật các bit 1 ở đuôi về 0, rồi lật 1 bit 0 thành 1.
-    Trả về tổng số lần lật (n >= 0). Công thức đóng: 2n - popcount(n).
+    Each increment: flip the trailing 1 bits to 0, then flip one 0 bit to 1.
+    Return the total number of flips (n >= 0). Closed form: 2n - popcount(n).
     """
-    raise NotImplementedError("TODO: mô phỏng n increment, đếm số bit lật")
+    raise NotImplementedError("TODO: simulate n increments, count the flipped bits")
 
 
 def stack_ops_cost(ops: list[tuple]) -> int:
-    """Tổng chi phí của một chuỗi thao tác stack.
+    """Total cost of a sequence of stack operations.
 
-    ops: list các tuple:
-        ("push", x)      -> đẩy x, chi phí 1.
-        ("pop",)         -> lấy 1 phần tử (nếu rỗng: chi phí 0), chi phí 1 nếu pop được.
-        ("multipop", k)  -> lấy min(k, size) phần tử, chi phí = số phần tử thực sự pop.
-    Trả về tổng chi phí thực. Kỳ vọng: tổng <= 2 * (số lần push) (khấu hao O(1)/op).
+    ops: a list of tuples:
+        ("push", x)      -> push x, cost 1.
+        ("pop",)         -> take one element (if empty: cost 0), cost 1 if something was popped.
+        ("multipop", k)  -> take min(k, size) elements, cost = number of elements popped.
+    Return the real total cost. Expected: total <= 2 * (number of pushes) (amortized O(1)/op).
     """
-    raise NotImplementedError("TODO: mô phỏng stack, cộng chi phí push/pop/multipop")
+    raise NotImplementedError("TODO: simulate the stack, add up push/pop/multipop costs")

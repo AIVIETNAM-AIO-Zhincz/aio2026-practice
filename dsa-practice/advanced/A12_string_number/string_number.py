@@ -2,32 +2,32 @@ from __future__ import annotations
 
 
 def kmp_search(text: str, pattern: str) -> list[int]:
-    """Trả về mọi chỉ số bắt đầu của pattern trong text bằng thuật toán
-    Knuth-Morris-Pratt, độ phức tạp O(n + m).
+    """Return every starting index of the pattern in the text using the
+    Knuth-Morris-Pratt algorithm, with O(n + m) complexity.
 
-    Nếu pattern rỗng thì trả về [] để đơn giản hoá quy ước.
+    If the pattern is empty, return [] to keep the convention simple.
     """
     raise NotImplementedError
 
 
 def z_function(s: str) -> list[int]:
-    """Trả về mảng Z của chuỗi s.
+    """Return the Z array of the string s.
 
-    z[i] là độ dài tiền tố chung dài nhất của s và hậu tố s[i:].
-    Quy ước z[0] = 0. Độ phức tạp O(n).
+    z[i] is the length of the longest common prefix of s and the suffix s[i:].
+    By convention z[0] = 0. Complexity O(n).
     """
     raise NotImplementedError
 
 
 def mod_pow(base: int, exp: int, mod: int) -> int:
-    """Tính (base^exp) % mod bằng lũy thừa nhị phân (binary exponentiation),
-    độ phức tạp O(log exp). Yêu cầu exp >= 0.
+    """Compute (base^exp) % mod with binary exponentiation,
+    complexity O(log exp). Requires exp >= 0.
     """
     raise NotImplementedError
 
 
 def sieve_primes(n: int) -> list[int]:
-    """Trả về mọi số nguyên tố <= n bằng sàng Eratosthenes
+    """Return every prime <= n using the sieve of Eratosthenes
     (Sieve of Eratosthenes).
     """
     raise NotImplementedError

@@ -2,43 +2,43 @@ from __future__ import annotations
 
 
 def count_inversions(arr: list[int]) -> int:
-    """Đếm số cặp nghịch thế (i < j mà arr[i] > arr[j]) bằng merge sort.
+    """Count inversion pairs (i < j with arr[i] > arr[j]) using merge sort.
 
-    Độ phức tạp O(n log n).
+    Time complexity O(n log n).
 
-    Tham số:
-        arr: mảng số nguyên đầu vào.
+    Args:
+        arr: the input integer array.
 
-    Trả về:
-        Số cặp nghịch thế trong mảng.
+    Returns:
+        The number of inversion pairs in the array.
     """
-    raise NotImplementedError("TODO: cài đặt đếm nghịch thế bằng merge sort O(n log n)")
+    raise NotImplementedError("TODO: count inversions with merge sort in O(n log n)")
 
 
 def closest_pair_distance(points: list[tuple[float, float]]) -> float:
-    """Khoảng cách Euclid nhỏ nhất giữa hai điểm bất kỳ trên mặt phẳng.
+    """Smallest Euclidean distance between any two points in the plane.
 
-    Dùng chia-để-trị (chia theo x, xử lý dải giữa) để đạt O(n log n).
+    Use divide and conquer (split by x, handle the middle strip) to reach O(n log n).
 
-    Tham số:
-        points: danh sách các điểm (x, y).
+    Args:
+        points: a list of (x, y) points.
 
-    Trả về:
-        Khoảng cách Euclid nhỏ nhất giữa hai điểm khác nhau.
+    Returns:
+        The smallest Euclidean distance between two different points.
     """
-    raise NotImplementedError("TODO: cài đặt closest pair O(n log n) bằng chia-để-trị")
+    raise NotImplementedError("TODO: implement closest pair in O(n log n) with divide and conquer")
 
 
 def deterministic_select(arr: list[int], k: int) -> int:
-    """Phần tử nhỏ thứ k (0-indexed) bằng median-of-medians.
+    """k-th smallest element (0-indexed) using median-of-medians.
 
-    Đảm bảo O(n) trong trường hợp xấu nhất nhờ chọn pivot tất định (nhóm 5).
+    Guarantees worst-case O(n) by picking a deterministic pivot (groups of 5).
 
-    Tham số:
-        arr: mảng số nguyên đầu vào.
-        k: thứ hạng cần tìm (0-indexed), 0 <= k < len(arr).
+    Args:
+        arr: the input integer array.
+        k: the rank to find (0-indexed), 0 <= k < len(arr).
 
-    Trả về:
-        Phần tử nhỏ thứ k của mảng.
+    Returns:
+        The k-th smallest element of the array.
     """
-    raise NotImplementedError("TODO: cài đặt deterministic_select bằng median-of-medians O(n)")
+    raise NotImplementedError("TODO: implement deterministic_select with median-of-medians in O(n)")

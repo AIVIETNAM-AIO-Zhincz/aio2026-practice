@@ -1,7 +1,7 @@
-"""Giao diện Streamlit cho RAG Chatbot hỏi đáp PDF.
+"""A Streamlit interface for the PDF Q&A RAG Chatbot.
 
-Dùng lại chunk_text / embed / PROMPT bên rag_core. Chạy:
-    streamlit run chatbot_app.py     (nhớ để ollama chạy sẵn)
+Reuses chunk_text / embed / PROMPT from rag_core. Run:
+    streamlit run chatbot_app.py     (make sure ollama is already running)
 """
 
 import os
@@ -14,13 +14,14 @@ import pypdf
 import streamlit as st
 from rag_core import LLM_MODEL, PROMPT, chunk_text, embed
 
-# Streamlit chạy lại cả file mỗi lần tương tác -> cất state để khỏi mất
+# Streamlit reruns the whole file on every interaction -> keep state so it isn't lost
 for key, val in {"collection": None, "pdf_name": "", "chat_history": []}.items():
     st.session_state.setdefault(key, val)
 
 
 def process_pdf(uploaded_file):
-    # file upload nằm trong RAM, pypdf cần file thật nên ghi tạm ra ổ rồi xóa
+    # the uploaded file lives in RAM and pypdf needs a real file,
+    # so write it to disk temporarily and delete it afterwards
     with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp:
         tmp.write(uploaded_file.getvalue())
         path = tmp.name
@@ -28,7 +29,7 @@ def process_pdf(uploaded_file):
     os.unlink(path)
 
     chunks = chunk_text(text)
-    # tên collection theo timestamp cho khỏi đụng khi đổi file
+    # name the collection with a timestamp so it doesn't collide when the file changes
     col = chromadb.Client().get_or_create_collection(f"rag_{int(time.time())}")
     col.add(
         ids=[str(i) for i in range(len(chunks))],
@@ -53,16 +54,16 @@ st.set_page_config(page_title="PDF RAG Chatbot", layout="wide", initial_sidebar_
 st.title("PDF RAG Assistant: Native")
 
 with st.sidebar:
-    st.subheader("Upload tài liệu")
-    f = st.file_uploader("Chọn file PDF", type="pdf")
-    if f and st.button("Xử lý PDF", use_container_width=True):
-        with st.spinner("Đang xử lý..."):
+    st.subheader("Upload a document")
+    f = st.file_uploader("Choose a PDF file", type="pdf")
+    if f and st.button("Process PDF", use_container_width=True):
+        with st.spinner("Processing..."):
             st.session_state.collection, n = process_pdf(f)
             st.session_state.pdf_name = f.name
             st.session_state.chat_history = []
         st.success(f"{n} chunks")
-    st.info(st.session_state.pdf_name if st.session_state.pdf_name else "Chưa có tài liệu")
-    if st.button("Xóa lịch sử chat", use_container_width=True):
+    st.info(st.session_state.pdf_name if st.session_state.pdf_name else "No document yet")
+    if st.button("Clear chat history", use_container_width=True):
         st.session_state.chat_history = []
 
 for m in st.session_state.chat_history:
@@ -70,16 +71,16 @@ for m in st.session_state.chat_history:
         st.write(m["content"])
 
 if st.session_state.collection is None:
-    st.info("Upload và xử lý PDF trước khi chat.")
-    st.chat_input("Nhập câu hỏi...", disabled=True)
+    st.info("Upload and process a PDF before chatting.")
+    st.chat_input("Type a question...", disabled=True)
 else:
-    q = st.chat_input("Nhập câu hỏi của bạn...")
+    q = st.chat_input("Type your question...")
     if q:
         st.session_state.chat_history.append({"role": "user", "content": q})
         with st.chat_message("user"):
             st.write(q)
         with st.chat_message("assistant"):
-            with st.spinner("Đang suy nghĩ..."):
+            with st.spinner("Thinking..."):
                 ans = rag(q, st.session_state.collection)
             st.write(ans)
         st.session_state.chat_history.append({"role": "assistant", "content": ans})

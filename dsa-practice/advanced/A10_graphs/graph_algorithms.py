@@ -2,34 +2,34 @@ from __future__ import annotations
 
 
 def dijkstra(n: int, edges: list[tuple[int, int, int]], src: int) -> list[float]:
-    """Tìm khoảng cách ngắn nhất từ đỉnh ``src`` tới mọi đỉnh.
+    """Find the shortest distance from vertex ``src`` to every vertex.
 
-    Đồ thị CÓ HƯỚNG, trọng số KHÔNG ÂM. Mỗi phần tử ``edges`` là bộ
-    ``(u, v, w)`` mô tả cạnh có hướng từ ``u`` tới ``v`` trọng số ``w``.
+    DIRECTED graph, NON-NEGATIVE weights. Each element of ``edges`` is a tuple
+    ``(u, v, w)`` describing a directed edge from ``u`` to ``v`` with weight ``w``.
 
-    Trả về mảng độ dài ``n``: phần tử thứ ``i`` là khoảng cách ngắn nhất từ
-    ``src`` tới đỉnh ``i``; dùng ``float('inf')`` nếu không tới được.
+    Return an array of length ``n``: element ``i`` is the shortest distance from
+    ``src`` to vertex ``i``; use ``float('inf')`` if it can't be reached.
     """
     raise NotImplementedError
 
 
 def kruskal_mst(n: int, edges: list[tuple[int, int, int]]) -> int:
-    """Tính tổng trọng số cây khung nhỏ nhất (Minimum Spanning Tree).
+    """Compute the total weight of the minimum spanning tree (MST).
 
-    Đồ thị VÔ HƯỚNG. Mỗi phần tử ``edges`` là bộ ``(u, v, w)`` mô tả cạnh
-    vô hướng giữa ``u`` và ``v`` trọng số ``w``.
+    UNDIRECTED graph. Each element of ``edges`` is a tuple ``(u, v, w)`` describing an
+    undirected edge between ``u`` and ``v`` with weight ``w``.
 
-    Trả về tổng trọng số của cây khung nhỏ nhất.
+    Return the total weight of the minimum spanning tree.
     """
     raise NotImplementedError
 
 
 def max_flow(n: int, edges: list[tuple[int, int, int]], s: int, t: int) -> int:
-    """Tính luồng cực đại từ nguồn ``s`` đến đích ``t`` (Edmonds-Karp).
+    """Compute the maximum flow from source ``s`` to sink ``t`` (Edmonds-Karp).
 
-    Đồ thị CÓ HƯỚNG. Mỗi phần tử ``edges`` là bộ ``(u, v, capacity)`` mô tả
-    cạnh có hướng từ ``u`` tới ``v`` với sức chứa ``capacity``.
+    DIRECTED graph. Each element of ``edges`` is a tuple ``(u, v, capacity)`` describing a
+    directed edge from ``u`` to ``v`` with capacity ``capacity``.
 
-    Trả về giá trị luồng cực đại từ ``s`` đến ``t``.
+    Return the maximum flow value from ``s`` to ``t``.
     """
     raise NotImplementedError

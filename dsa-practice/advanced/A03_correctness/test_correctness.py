@@ -42,9 +42,9 @@ class TestFastPower:
 class TestDutchFlagPartition:
     def _check(self, arr: list[int], pivot: int) -> None:
         out = dutch_flag_partition(arr, pivot)
-        # 1) là hoán vị của input
+        # 1) it is a permutation of the input
         assert sorted(out) == sorted(arr)
-        # 2) đã phân hoạch: <pivot ... ==pivot ... >pivot
+        # 2) it is partitioned: <pivot ... ==pivot ... >pivot
         groups = [0 if x < pivot else (1 if x == pivot else 2) for x in out]
         assert groups == sorted(groups)
 
@@ -52,7 +52,7 @@ class TestDutchFlagPartition:
         self._check([3, 1, 2, 3, 1, 2, 3], 2)
         self._check([], 5)
         self._check([5, 5, 5], 5)
-        self._check([9, 8, 7], 5)  # tất cả > pivot
+        self._check([9, 8, 7], 5)  # all > pivot
 
     def test_random(self) -> None:
         for _ in range(300):

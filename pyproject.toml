@@ -1,7 +1,7 @@
 [project]
 name = "aio2026-practice"
 version = "0.4.0"
-description = "Code thực hành khoá AI Việt Nam — AIO 2026 + project AIO Conquer 2026"
+description = "Practice code for the AI Việt Nam course — AIO 2026 + the AIO Conquer 2026 project"
 requires-python = ">=3.10"
 
 [tool.ruff]
@@ -14,10 +14,10 @@ select = ["E", "W", "F", "I", "UP", "B"]
 ignore = []
 
 [tool.ruff.lint.per-file-ignores]
-# Notebook gốc của khoá: giữ nguyên code, bỏ qua lỗi trình bày
+# The course's original notebooks: keep the code as is, ignore formatting errors
 "machine-learning/multi-label-classification/**/*.ipynb" = ["E402", "E501", "UP008"]
 
-# Format dùng `ruff format` (tương thích Black, cùng line-length 100) — một formatter duy nhất.
+# Formatting uses `ruff format` (Black-compatible, same line-length 100) — a single formatter.
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -29,10 +29,10 @@ python_version = "3.10"
 warn_unused_configs = true
 warn_redundant_casts = true
 no_implicit_optional = true
-# Bắt buộc type hint cho mọi hàm (theo constitution & CLAUDE.md)
+# Type hints are required on every function (per the constitution & CLAUDE.md)
 disallow_untyped_defs = true
 
 [[tool.mypy.overrides]]
-# Test dùng hàm test_* không cần type hint
+# Tests use test_* functions that don't need type hints
 module = "tests.*"
 disallow_untyped_defs = false

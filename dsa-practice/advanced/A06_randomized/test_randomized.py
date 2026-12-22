@@ -24,14 +24,14 @@ def test_randomized_quicksort_does_not_mutate_input():
     arr = [5, 3, 8, 1, 9, 2]
     original = arr[:]
     result = randomized_quicksort(arr)
-    assert arr == original  # input không bị sửa
-    assert result is not arr  # trả về list mới
+    assert arr == original  # the input is not modified
+    assert result is not arr  # a new list is returned
     assert result == sorted(original)
 
 
 def test_randomized_quicksort_is_deterministic_result():
     arr = [9, 1, 8, 2, 7, 3, 6, 4, 5]
-    # Dù pivot ngẫu nhiên, kết quả luôn xác định.
+    # Even with a random pivot, the result is always deterministic.
     for _ in range(20):
         assert randomized_quicksort(arr) == sorted(arr)
 
@@ -68,15 +68,15 @@ def test_reservoir_sample_length_and_subset():
         result = reservoir_sample(stream, k, rng)
         assert len(result) == k
         assert set(result) <= set(stream)
-        assert len(set(result)) == k  # không lặp phần tử
+        assert len(set(result)) == k  # no repeated elements
 
 
 def test_reservoir_sample_k_geq_len_returns_all():
     stream = [5, 3, 8, 1]
     rng = random.Random(0)
-    # k bằng độ dài
+    # k equals the length
     assert sorted(reservoir_sample(stream, len(stream), rng)) == sorted(stream)
-    # k lớn hơn độ dài
+    # k larger than the length
     assert sorted(reservoir_sample(stream, 10, rng)) == sorted(stream)
 
 
@@ -85,4 +85,4 @@ def test_reservoir_sample_reproducible_with_same_seed():
     k = 7
     a = reservoir_sample(stream, k, random.Random(123))
     b = reservoir_sample(stream, k, random.Random(123))
-    assert a == b  # cùng seed -> cùng kết quả
+    assert a == b  # same seed -> same result

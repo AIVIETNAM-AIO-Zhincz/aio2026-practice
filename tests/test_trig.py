@@ -12,7 +12,7 @@ def test_factorial():
 
 
 def test_approx_sin_converges():
-    # n càng lớn càng gần sin thật
+    # the larger n is, the closer to the real sin
     x = 1.0
     err_low = abs(approx_sin(x, 1) - math.sin(x))
     err_high = abs(approx_sin(x, 7) - math.sin(x))

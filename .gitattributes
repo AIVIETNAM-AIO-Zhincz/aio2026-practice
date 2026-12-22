@@ -1,7 +1,7 @@
-# Chuẩn hoá line-ending: luôn dùng LF trong repo
+# Normalise line endings: always LF in the repo
 * text=auto eol=lf
 
-# File nhị phân — không đụng vào nội dung, không tính diff
+# Binary files — leave the content alone, no diffs
 *.pdf binary
 *.pptx binary
 *.png binary
@@ -11,5 +11,5 @@
 *.ckpt binary
 *.pt binary
 
-# Notebook: gom làm "generated" để bớt nhiễu khi review diff
+# Notebooks: mark as "generated" to cut noise when reviewing diffs
 *.ipynb linguist-generated=true

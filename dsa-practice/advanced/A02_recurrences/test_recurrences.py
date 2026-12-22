@@ -1,6 +1,6 @@
 """Test pytest cho A02 — Recurrences & Master Theorem.
 
-Chạy: `pytest advanced/A02_recurrences` trong `dsa-practice/`.
+Run: `pytest advanced/A02_recurrences` from `dsa-practice/`.
 """
 
 import pytest

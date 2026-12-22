@@ -1,11 +1,11 @@
 """
 AIO2026 M01W01 - Basic Python (Branching) — 03/06/2026
-Biến, hàm, rẽ nhánh if-elif-else; ví dụ ReLU.
+Variables, functions, if-elif-else branching; a ReLU example.
 """
 
 
 def relu(x: float) -> float:
-    """Rectified Linear Unit: giữ giá trị dương, ép âm về 0."""
+    """Rectified Linear Unit: keep positive values, clamp negatives to 0."""
     result = 0.0
     if x > 0:
         result = x
@@ -13,18 +13,18 @@ def relu(x: float) -> float:
 
 
 def classify(score: float) -> str:
-    """Phân loại điểm bằng if-elif-else."""
+    """Grade a score with if-elif-else."""
     if score >= 8:
-        return "Giỏi"
+        return "Excellent"
     elif score >= 6.5:
-        return "Khá"
+        return "Good"
     elif score >= 5:
-        return "Trung bình"
+        return "Average"
     else:
-        return "Yếu"
+        return "Poor"
 
 
 if __name__ == "__main__":
     data = [1, 5, -4, 3, -2]
     print("ReLU:", [relu(x) for x in data])  # [1, 5, 0.0, 3, 0.0]
-    print(classify(7.0))  # Khá
+    print(classify(7.0))  # Good

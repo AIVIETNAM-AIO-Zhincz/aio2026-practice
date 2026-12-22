@@ -8,10 +8,10 @@ class TestDynamicArrayTotalCost:
     @pytest.mark.parametrize("n", [0, 1, 10, 100, 1000])
     def test_amortized_O1(self, n: int) -> None:
         cost = dynamic_array_total_cost(n)
-        assert n <= cost <= 3 * n  # khấu hao O(1): tổng < 3n
+        assert n <= cost <= 3 * n  # amortized O(1): total < 3n
 
     def test_small_exact(self) -> None:
-        # capacity 1: a1 ghi(1)=1; a2 đầy->copy1+ghi1=2; a3 đầy(cap2)->copy2+ghi1=3
+        # capacity 1: a1 write(1)=1; a2 full->copy1+write1=2; a3 full(cap2)->copy2+write1=3
         assert dynamic_array_total_cost(0) == 0
         assert dynamic_array_total_cost(1) == 1
         assert dynamic_array_total_cost(2) == 3
@@ -31,12 +31,12 @@ class TestBinaryCounterTotalFlips:
 class TestStackOpsCost:
     def test_example(self) -> None:
         ops = [("push", 1), ("push", 2), ("push", 3), ("multipop", 2), ("push", 4), ("pop",)]
-        # push×4 = 4 ; multipop(2) pop 2 = 2 ; pop = 1 -> tổng 7
+        # push×4 = 4 ; multipop(2) pops 2 = 2 ; pop = 1 -> total 7
         assert stack_ops_cost(ops) == 7
 
     def test_multipop_more_than_size(self) -> None:
         ops = [("push", 1), ("push", 2), ("multipop", 5)]
-        # multipop(5) chỉ pop được 2 -> chi phí 2 ; push×2 -> tổng 4
+        # multipop(5) can only pop 2 -> cost 2 ; push×2 -> total 4
         assert stack_ops_cost(ops) == 4
 
     def test_pop_empty_is_free(self) -> None:
