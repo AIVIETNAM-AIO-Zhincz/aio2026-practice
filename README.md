@@ -1,8 +1,8 @@
 # aio2026-practice
 
-Repo thực hành khoá **AI Việt Nam — AIO 2026** (Basic Python for AI and Data Science) — **code thực hành theo từng buổi**. Notes lý thuyết lưu ở Obsidian vault.
+Repo thực hành khoá **AI Việt Nam — AIO 2026** (Basic Python for AI and Data Science) — **code thực hành, chia theo nhánh AI**. Notes lý thuyết lưu ở Obsidian vault.
 
-> 📦 **Project AIO Conquer 2026** (Budget Planner + Agent OS specs) đã **tách sang repo riêng**: [`aio-conquer-2026`](https://github.com/AIVIETNAM-AIO-Zhincz/aio-conquer-2026) — giữ nguyên git history. Repo này giờ chỉ còn **code học theo buổi** + `aiolib` + `agent-os/standards` dùng chung.
+> 📦 **Project AIO Conquer 2026** (Budget Planner + Agent OS specs) đã **tách sang repo riêng**: [`aio-conquer-2026`](https://github.com/AIVIETNAM-AIO-Zhincz/aio-conquer-2026) — giữ nguyên git history. Repo này giờ chỉ còn **code học theo nhánh AI** + `aiolib` + `agent-os/standards` dùng chung.
 
 ## Phương pháp làm việc — Spec-Driven Development (Agent OS)
 
@@ -30,12 +30,21 @@ Bộ công cụ tối thiểu: **Agent OS (khung) + Claude Code (động cơ) + 
 ## Cấu trúc
 
 ```
-aiolib/                   # Thư viện hàm thực hành (có test) — activations, metrics, trig
+aiolib/                   # Thư viện hàm thực hành (có test) — activations (sigmoid, tanh, ReLU family, ELU, SELU, GELU, SiLU, softplus, softmax), metrics, trig
 tests/                    # Test pytest cho aiolib (TDD)
-python-basics/            # Python nền tảng: branching, string-loops, basic-sql
-data-science/             # Pandas, tabular, time-series
-machine-learning/         # Decision tree, multi-label classification
-nlp-llm/                  # KEEP TRACK: vector search, RAG, chatbot, n-gram LM
+python-basics/            # Python nền tảng
+│   ├── branching/           # biến, hàm, if-elif-else, ReLU, rule-based chatbot
+│   ├── string-loops/        # for/while, ước lượng Pi/e, Newton sqrt
+│   └── basic-sql/           # CREATE/INSERT/SELECT/WHERE/JOIN (PostgreSQL)
+data-science/             # Dữ liệu & phân tích
+│   └── tabular-timeseries/  # Pandas, time-series
+machine-learning/         # Học máy
+│   ├── decision_tree.ipynb
+│   ├── activation-functions/        # sigmoid, tanh, ReLU, ELU, GELU, softmax... + đồ thị
+│   ├── multi-label-classification/  # Binary Relevance, C2AE
+│   └── continual-learning/          # Split MNIST
+nlp-llm/                  # NLP & LLM
+│   └── keep-track/          # day03 vector search + RAG, day04 chatbot RAG, day05 n-gram LM
 agent-os/standards/       # Coding standards dùng chung (Agent OS)
 slides/                   # Slide buổi học (gitignore — chỉ giữ README)
 .github/workflows/ci.yml  # CI: lint + format check + test
@@ -71,7 +80,7 @@ pytest                # chạy test
 
 > Checklist nền tảng khi khởi tạo repo: xem note `DevProd 5 - Repo Setup Checklist` trong Obsidian vault.
 
-## Tiến độ Module 1
+## Tiến độ Module 1 (theo lịch khoá học)
 
 - [x] W01 — Reading & StudyGuide, Tabular/Time-series, Basic Python, SQL, String & Loops
 - [ ] W02 — Image/Video · List · SQL Retrieval · Dictionary/Histogram · Coding Methodology
